@@ -1,8 +1,4 @@
-"use client";
-
 import type { FC } from 'react';
-import { MapContainer, TileLayer, Polyline, CircleMarker, Popup } from 'react-leaflet';
-import 'leaflet/dist/leaflet.css';
 import {
   Card,
   CardContent,
@@ -10,16 +6,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-
-// Define the pollution path
-const pollutionPath: [number, number][] = [
-  [30.7333, 76.7794], // Chandigarh
-  [29.97, 76.85],     // Ambala (Haryana)
-  [29.1492, 76.9915], // Sonipat (Haryana)
-  [28.7041, 77.1025], // Delhi
-];
-
-const windyApiKey = process.env.NEXT_PUBLIC_WINDY_API_KEY;
 
 export const AirPathMap: FC = () => {
   return (
@@ -32,53 +18,13 @@ export const AirPathMap: FC = () => {
       </CardHeader>
       <CardContent>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-           <MapContainer
-            center={[29.5, 77.0]}
-            zoom={7}
-            style={{ height: '100%', width: '100%' }}
-            className="rounded-lg"
-          >
-           {windyApiKey ? (
-             <>
-                <TileLayer
-                  url={`https://tiles.windy.com/tiles/v11.05/dark-map/{z}/{x}/{y}.png?key=${windyApiKey}`}
-                  attribution='&copy; <a href="https://www.windy.com">Windy</a>'
-                />
-                <TileLayer
-                    url={`https://tiles.windy.com/tiles/v11.05/pm2p5/{z}/{x}/{y}.png?key=${windyApiKey}`}
-                    attribution='&copy; <a href="https://www.windy.com">Windy</a>'
-                    opacity={0.7}
-                />
-             </>
-            ) : (
-                <TileLayer
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                />
-            )}
-            <Polyline
-              pathOptions={{ color: 'red', weight: 4, dashArray: '5, 10' }}
-              positions={pollutionPath}
-            />
-            {pollutionPath.map((point, i) => (
-              <CircleMarker
-                key={i}
-                center={point}
-                radius={8}
-                pathOptions={{
-                  fillColor: 'orange',
-                  color: 'red',
-                  weight: 2,
-                  opacity: 1,
-                  fillOpacity: 0.7,
-                }}
-              >
-                <Popup>
-                  Pollution plume step {i + 1}
-                </Popup>
-              </CircleMarker>
-            ))}
-          </MapContainer>
+          <iframe
+            width="100%"
+            height="100%"
+            src="https://embed.windy.com/embed2.html?lat=29&lon=77&zoom=6&level=surface&overlay=pm2p5&product=ecmwf&menu_pana=false&features=true&timestamp=now&metric_wind=default&metric_temp=default&metric_press=default"
+            frameBorder="0"
+            className="absolute inset-0"
+          ></iframe>
         </div>
       </CardContent>
     </Card>
