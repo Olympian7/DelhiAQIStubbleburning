@@ -1,7 +1,6 @@
 "use client";
 
 import type { FC } from 'react';
-import Image from 'next/image';
 import {
   Card,
   CardContent,
@@ -9,12 +8,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { MapPin } from 'lucide-react';
 
 export const AirPathMap: FC = () => {
-  const mapImage = PlaceHolderImages.find(img => img.id === 'map-north-india');
-
   return (
     <Card className="h-full">
       <CardHeader>
@@ -25,15 +21,17 @@ export const AirPathMap: FC = () => {
       </CardHeader>
       <CardContent>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-          {mapImage && (
-            <Image
-              src={mapImage.imageUrl}
-              alt={mapImage.description}
-              fill
-              className="object-cover"
-              data-ai-hint={mapImage.imageHint}
-            />
-          )}
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3621645.525547019!2d75.41901841249999!3d29.982032600000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x37205b715389640!2sDelhi!5e0!3m2!1sen!2sin!4v1717588825815!5m2!1sen!2sin&style=feature:all|element:labels|visibility:off&style=feature:administrative|element:labels|visibility:on&style=feature:landscape|color:0x2c3e50&style=feature:road|visibility:off&style=feature:transit|visibility:off&style=feature:water|color:0x34495e"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={false}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="absolute inset-0 h-full w-full"
+            title="Interactive Map of North India"
+          ></iframe>
           <svg
             className="absolute inset-0 h-full w-full"
             viewBox="0 0 400 300"
