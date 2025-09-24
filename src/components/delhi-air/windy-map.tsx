@@ -1,7 +1,6 @@
 'use client';
 
 import type { FC } from 'react';
-import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Polyline, CircleMarker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
@@ -11,7 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
 
 // Define the pollution path
 const pollutionPath: [number, number][] = [
@@ -22,28 +20,6 @@ const pollutionPath: [number, number][] = [
 ];
 
 export const WindyMap: FC = () => {
-  const [isClient, setIsClient] = useState(false);
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  if (!isClient) {
-    return (
-       <Card className="h-full">
-        <CardHeader>
-          <CardTitle>Pollution Air Path</CardTitle>
-          <CardDescription>
-            Visualizing wind patterns carrying pollutants to Delhi.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-           <Skeleton className="relative aspect-[4/3] w-full rounded-lg" />
-        </CardContent>
-       </Card>
-    );
-  }
-
   const windyApiKey = process.env.NEXT_PUBLIC_WINDY_API_KEY;
 
   if (!windyApiKey) {

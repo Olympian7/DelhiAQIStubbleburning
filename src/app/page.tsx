@@ -1,12 +1,11 @@
 import type { FC } from 'react';
 import { Header } from '@/components/delhi-air/header';
 import { AqiMetricCard } from '@/components/delhi-air/aqi-metric-card';
-import { AirPathMap } from '@/components/delhi-air/air-path-map';
 import { TrendAnalysis } from '@/components/delhi-air/trend-analysis';
 import { SafetyTips } from '@/components/delhi-air/safety-tips';
 import { aqiData } from '@/lib/data';
 import { Gauge, Cloud, AlertTriangle } from 'lucide-react';
-import { WindyMap } from '@/components/delhi-air/windy-map';
+import { WindyMapLoader } from '@/components/delhi-air/windy-map-loader';
 
 const HomePage: FC = () => {
   return (
@@ -47,7 +46,7 @@ const HomePage: FC = () => {
         </section>
         <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
           <div className="lg:col-span-3">
-            <WindyMap />
+            <WindyMapLoader />
           </div>
           <div className="flex flex-col gap-6 lg:col-span-2">
             <TrendAnalysis />
