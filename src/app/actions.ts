@@ -13,7 +13,8 @@ export async function getTrendAnalysis(): Promise<string> {
     return result.trends;
   } catch (error) {
     console.error('Error in getTrendAnalysis:', error);
-    return 'Failed to analyze trends. Please try again later.';
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
+    return `Failed to analyze trends. Please check your API key and try again. Details: ${errorMessage}`;
   }
 }
 
@@ -26,6 +27,7 @@ export async function getSafetyTips(): Promise<string> {
     return result.safetyTips;
   } catch (error) {
     console.error('Error in getSafetyTips:', error);
-    return 'Failed to generate safety tips. Please try again later.';
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
+    return `Failed to generate safety tips. Please check your API key and try again. Details: ${errorMessage}`;
   }
 }
