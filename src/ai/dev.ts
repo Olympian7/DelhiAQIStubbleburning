@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/analyze-stubble-burning-trends.ts';
+import '@/ai/flows/generate-aqi-safety-tips.ts';
