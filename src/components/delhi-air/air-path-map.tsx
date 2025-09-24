@@ -1,6 +1,8 @@
 "use client";
 
 import type { FC } from 'react';
+import { MapContainer, TileLayer, Polyline, CircleMarker, Popup } from 'react-leaflet';
+import 'leaflet/dist/leaflet.css';
 import {
   Card,
   CardContent,
@@ -9,7 +11,33 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 
+// Define the pollution path
+const pollutionPath: [number, number][] = [
+  [30.7333, 76.7794], // Chandigarh
+  [29.97, 76.85],     // Ambala (Haryana)
+  [29.1492, 76.9915], // Sonipat (Haryana)
+  [28.7041, 77.1025], // Delhi
+];
+
 export const AirPathMap: FC = () => {
+  const windyApiKey = process.env.NEXT_PUBLIC_WINDY_API_KEY;
+
+  if (!windyApiKey) {
+    return (
+       <Card className="h-full">
+        <CardHeader>
+          <CardTitle>Configuration Error</CardTitle>
+          <CardDescription>
+            Windy API key is missing.
+          </CardDescription>
+        </CardHeader>
+         <CardContent>
+          <p className="text-destructive">Please provide a valid Windy API key to display the map.</p>
+        </CardContent>
+       </Card>
+    );
+  }
+
   return (
     <Card className="h-full">
       <CardHeader>
@@ -20,17 +48,44 @@ export const AirPathMap: FC = () => {
       </CardHeader>
       <CardContent>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-          <iframe
-            src="https://embed.windy.com/embed.html?type=map&location=coordinates&metricWind=default&metricTemp=default&metricRain=default&metricSnow=default&zoom=6&level=surface&overlay=pm25&product=ecmwf&menu=&message=true&calendar=now&pressure=&type=map&location=coordinates&metricWind=default&metricTemp=default&metricRain=default&metricSnow=default&lat=29.524&lon=77.019&detail=true&detailLat=28.614&detailLon=77.209"
-            width="100%"
-            height="100%"
-            style={{ border: 0 }}
-            allowFullScreen={false}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="absolute inset-0 h-full w-full"
-            title="Interactive Map of North India Wind Patterns"
-          ></iframe>
+          <MapContainer
+            center={[29.5, 77.0]}
+            zoom={7}
+            style={{ height: '100%', width: '100%' }}
+            className="rounded-lg"
+          >
+            <TileLayer
+              url={`https://tiles.windy.com/tiles/v11.05/dark-map/{z}/{x}/{y}.png?key=${windyApiKey}`}
+              attribution='&copy; <a href="https://www.windy.com">Windy</a>'
+            />
+            <TileLayer
+                url={`https://tiles.windy.com/tiles/v11.05/pm2p5/{z}/{x}/{y}.png?key=${windyApiKey}`}
+                attribution='&copy; <a href="https://www.windy.com">Windy</a>'
+                opacity={0.7}
+            />
+            <Polyline
+              pathOptions={{ color: 'red', weight: 4, dashArray: '5, 10' }}
+              positions={pollutionPath}
+            />
+            {pollutionPath.map((point, i) => (
+              <CircleMarker
+                key={i}
+                center={point}
+                radius={8}
+                pathOptions={{
+                  fillColor: 'orange',
+                  color: 'red',
+                  weight: 2,
+                  opacity: 1,
+                  fillOpacity: 0.7,
+                }}
+              >
+                <Popup>
+                  Pollution plume step {i + 1}
+                </Popup>
+              </CircleMarker>
+            ))}
+          </MapContainer>
         </div>
       </CardContent>
     </Card>
