@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const AnalyzeStubbleBurningTrendsInputSchema = z.object({
@@ -56,7 +57,11 @@ const analyzeStubbleBurningTrendsFlow = ai.defineFlow(
     outputSchema: AnalyzeStubbleBurningTrendsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt(input, {
+      model: googleAI.model('gemini-2.5-flash', {
+        responseMIMEType: 'application/json',
+      }),
+    });
     return output!;
   }
 );

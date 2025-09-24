@@ -8,20 +8,37 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/googleai';
 import {z} from 'genkit';
 
 const GenerateAqiSafetyTipsInputSchema = z.object({
-  aqiLevel: z.string().describe('The current AQI level (e.g., Good, Moderate, Unhealthy).'),
-  majorPollutants: z.string().describe('The major pollutants contributing to the AQI, specifically from stubble burning (e.g., PM2.5, PM10).'),
+  aqiLevel: z
+    .string()
+    .describe('The current AQI level (e.g., Good, Moderate, Unhealthy).'),
+  majorPollutants: z
+    .string()
+    .describe(
+      'The major pollutants contributing to the AQI, specifically from stubble burning (e.g., PM2.5, PM10).'
+    ),
 });
-export type GenerateAqiSafetyTipsInput = z.infer<typeof GenerateAqiSafetyTipsInputSchema>;
+export type GenerateAqiSafetyTipsInput = z.infer<
+  typeof GenerateAqiSafetyTipsInputSchema
+>;
 
 const GenerateAqiSafetyTipsOutputSchema = z.object({
-  safetyTips: z.string().describe('Safety tips tailored to the given AQI level and pollutants from stubble burning.'),
+  safetyTips: z
+    .string()
+    .describe(
+      'Safety tips tailored to the given AQI level and pollutants from stubble burning.'
+    ),
 });
-export type GenerateAqiSafetyTipsOutput = z.infer<typeof GenerateAqiSafetyTipsOutputSchema>;
+export type GenerateAqiSafetyTipsOutput = z.infer<
+  typeof GenerateAqiSafetyTipsOutputSchema
+>;
 
-export async function generateAqiSafetyTips(input: GenerateAqiSafetyTipsInput): Promise<GenerateAqiSafetyTipsOutput> {
+export async function generateAqiSafetyTips(
+  input: GenerateAqiSafetyTipsInput
+): Promise<GenerateAqiSafetyTipsOutput> {
   return generateAqiSafetyTipsFlow(input);
 }
 
@@ -46,7 +63,11 @@ const generateAqiSafetyTipsFlow = ai.defineFlow(
     outputSchema: GenerateAqiSafetyTipsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt(input, {
+      model: googleAI.model('gemini-2.5-flash', {
+        responseMIMEType: 'application/json',
+      }),
+    });
     return output!;
   }
 );
