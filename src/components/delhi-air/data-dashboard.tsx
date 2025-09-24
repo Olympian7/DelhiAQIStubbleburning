@@ -25,7 +25,7 @@ export const DataDashboard: FC = () => {
       <CardHeader>
         <CardTitle>Data Dashboard</CardTitle>
         <CardDescription>
-          An overview of stubble burning incidents impacting Delhi's air quality.
+          High incident counts, particularly from Punjab, are a primary driver of severe pollution levels in Delhi during this season.
         </CardDescription>
       </CardHeader>
       <CardContent>
