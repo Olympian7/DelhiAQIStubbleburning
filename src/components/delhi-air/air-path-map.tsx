@@ -19,25 +19,9 @@ const pollutionPath: [number, number][] = [
   [28.7041, 77.1025], // Delhi
 ];
 
+const windyApiKey = process.env.NEXT_PUBLIC_WINDY_API_KEY;
+
 export const AirPathMap: FC = () => {
-  const windyApiKey = process.env.NEXT_PUBLIC_WINDY_API_KEY;
-
-  if (!windyApiKey) {
-    return (
-       <Card className="h-full">
-        <CardHeader>
-          <CardTitle>Configuration Error</CardTitle>
-          <CardDescription>
-            Windy API key is missing.
-          </CardDescription>
-        </CardHeader>
-         <CardContent>
-          <p className="text-destructive">Please provide a valid Windy API key to display the map.</p>
-        </CardContent>
-       </Card>
-    );
-  }
-
   return (
     <Card className="h-full">
       <CardHeader>
@@ -48,21 +32,30 @@ export const AirPathMap: FC = () => {
       </CardHeader>
       <CardContent>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
-          <MapContainer
+           <MapContainer
             center={[29.5, 77.0]}
             zoom={7}
             style={{ height: '100%', width: '100%' }}
             className="rounded-lg"
           >
-            <TileLayer
-              url={`https://tiles.windy.com/tiles/v11.05/dark-map/{z}/{x}/{y}.png?key=${windyApiKey}`}
-              attribution='&copy; <a href="https://www.windy.com">Windy</a>'
-            />
-            <TileLayer
-                url={`https://tiles.windy.com/tiles/v11.05/pm2p5/{z}/{x}/{y}.png?key=${windyApiKey}`}
-                attribution='&copy; <a href="https://www.windy.com">Windy</a>'
-                opacity={0.7}
-            />
+           {windyApiKey ? (
+             <>
+                <TileLayer
+                  url={`https://tiles.windy.com/tiles/v11.05/dark-map/{z}/{x}/{y}.png?key=${windyApiKey}`}
+                  attribution='&copy; <a href="https://www.windy.com">Windy</a>'
+                />
+                <TileLayer
+                    url={`https://tiles.windy.com/tiles/v11.05/pm2p5/{z}/{x}/{y}.png?key=${windyApiKey}`}
+                    attribution='&copy; <a href="https://www.windy.com">Windy</a>'
+                    opacity={0.7}
+                />
+             </>
+            ) : (
+                <TileLayer
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                />
+            )}
             <Polyline
               pathOptions={{ color: 'red', weight: 4, dashArray: '5, 10' }}
               positions={pollutionPath}
