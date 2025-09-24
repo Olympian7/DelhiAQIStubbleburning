@@ -6,6 +6,7 @@ import { SafetyTips } from '@/components/delhi-air/safety-tips';
 import { aqiData } from '@/lib/data';
 import { Gauge, Cloud, AlertTriangle } from 'lucide-react';
 import { AirPathMap } from '@/components/delhi-air/air-path-map';
+import { DataDashboard } from '@/components/delhi-air/data-dashboard';
 
 const HomePage: FC = () => {
   return (
@@ -43,6 +44,9 @@ const HomePage: FC = () => {
               description="from Stubble Burning"
             />
           </div>
+        </section>
+        <section className="mt-6">
+          <DataDashboard />
         </section>
         <section className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-5">
           <div className="lg:col-span-3">
