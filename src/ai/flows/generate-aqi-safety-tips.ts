@@ -64,9 +64,10 @@ const generateAqiSafetyTipsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input, {
-      model: googleAI.model('gemini-2.5-flash', {
-        responseMIMEType: 'application/json',
-      }),
+      model: googleAI.model('gemini-2.5-flash'),
+      config: {
+        responseMimeType: 'application/json',
+      },
     });
     return output!;
   }
