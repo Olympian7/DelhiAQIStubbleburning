@@ -3,8 +3,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Delhi Air Insights',
-  description: 'Track stubble burning and its impact on Delhi\'s air quality.',
+  title: 'BreatheEasy',
+  description: 'AI-powered air quality monitoring for Delhi-NCR.',
 };
 
 export default function RootLayout({
