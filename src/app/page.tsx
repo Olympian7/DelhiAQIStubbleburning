@@ -4,7 +4,7 @@ import { AqiMetricCard } from '@/components/delhi-air/aqi-metric-card';
 import { TrendAnalysis } from '@/components/delhi-air/trend-analysis';
 import { SafetyTips } from '@/components/delhi-air/safety-tips';
 import { aqiData } from '@/lib/data';
-import { Gauge, Cloud, AlertTriangle } from 'lucide-react';
+import { Cloud, AlertTriangle } from 'lucide-react';
 import { AirPathMap } from '@/components/delhi-air/air-path-map';
 import { DataDashboard } from '@/components/delhi-air/data-dashboard';
 
@@ -17,14 +17,7 @@ const HomePage: FC = () => {
           <h2 className="text-xl font-semibold text-foreground/90">
             Current Air Quality
           </h2>
-          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <AqiMetricCard
-              icon={Gauge}
-              title="Delhi AQI"
-              value={aqiData.aqi}
-              description={aqiData.level}
-              status={aqiData.status}
-            />
+          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <AqiMetricCard
               icon={Cloud}
               title="PM2.5"
