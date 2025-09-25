@@ -1,26 +1,60 @@
 import type { FC } from 'react';
-import { AppSidebar } from '@/components/breathe-easy/app-sidebar';
-import { Header } from '@/components/breathe-easy/header';
-import { AqiForecast } from '@/components/breathe-easy/aqi-forecast';
-import { PollutionSources } from '@/components/breathe-easy/pollution-sources';
-import { HistoricalAqiTrend } from '@/components/breathe-easy/historical-aqi-trend';
+import { Thermometer, Gauge, WindIcon, BarChart } from 'lucide-react';
+import { aqiData, stubbleBurningData } from '@/lib/data';
+import { Header } from '@/components/delhi-air/header';
+import { AqiMetricCard } from '@/components/delhi-air/aqi-metric-card';
+import { DataDashboard } from '@/components/delhi-air/data-dashboard';
+import { TrendAnalysis } from '@/components/delhi-air/trend-analysis';
+import { SafetyTips } from '@/components/delhi-air/safety-tips';
+import { AirPathMap } from '@/components/delhi-air/air-path-map';
 
 const HomePage: FC = () => {
   return (
-    <div className="flex min-h-screen w-full bg-background">
-      <AppSidebar />
-      <div className="flex flex-1 flex-col">
+    <div className="flex min-h-screen w-full flex-col bg-background text-foreground">
+      <main className="flex-1 space-y-6 p-6 md:p-8">
         <Header />
-        <main className="flex-1 p-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <AqiForecast />
-            <PollutionSources />
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <AqiMetricCard
+            icon={Gauge}
+            title="PM2.5"
+            value={aqiData.pm25}
+            description="Fine Particulate Matter"
+            status={aqiData.status}
+          />
+          <AqiMetricCard
+            icon={Thermometer}
+            title="PM10"
+            value={aqiData.pm10}
+            description="Particulate Matter"
+            status={aqiData.status}
+          />
+          <AqiMetricCard
+            icon={WindIcon}
+            title="Major Pollutants"
+            value={aqiData.majorPollutants}
+            description="Primary airborne particles"
+          />
+          <AqiMetricCard
+            icon={BarChart}
+            title="Stubble Burning Incidents"
+            value={stubbleBurningData.totalIncidents.toString()}
+            description={`As of ${stubbleBurningData.reportDate}`}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div className="col-span-1 space-y-6 lg:col-span-2">
+            <DataDashboard />
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <TrendAnalysis />
+              <SafetyTips />
+            </div>
           </div>
-          <div className="mt-6">
-            <HistoricalAqiTrend />
+          <div className="col-span-1">
+            <AirPathMap />
           </div>
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   );
 };
